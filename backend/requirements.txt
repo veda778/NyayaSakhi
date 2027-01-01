@@ -3,3 +3,6 @@ uvicorn[standard]
 sqlalchemy
 psycopg[binary]
 python-dotenv
+bcrypt
+pyjwt
+email-validator
