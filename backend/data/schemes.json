@@ -1,0 +1,171 @@
+[
+ {
+  "id": "pmmvy",
+  "name": "Pradhan Mantri Matru Vandana Yojana",
+  "ministry": "Ministry of Women and Child Development",
+  "category": "health",
+  "summary": "Cash support for eligible pregnant women and breastfeeding mothers.",
+  "benefits": [
+   "₹5,000 in instalments for the first child",
+   "₹6,000 for a second child if it is a girl"
+  ],
+  "documents_required": [
+   "Aadhaar card",
+   "Mother and Child Protection card",
+   "Bank or post office account",
+   "Proof of eligible category"
+  ],
+  "official_url": "https://pmmvy.wcd.gov.in/"
+ },
+ {
+  "id": "ssy",
+  "name": "Sukanya Samriddhi Yojana",
+  "ministry": "Ministry of Finance",
+  "category": "financial",
+  "summary": "Small savings account for a girl below 10, opened by a parent or guardian.",
+  "benefits": [
+   "Government-set interest rate",
+   "Deposit ₹250 to ₹1.5 lakh a year",
+   "Matures 21 years after opening"
+  ],
+  "documents_required": [
+   "Girl's birth certificate",
+   "Parent's identity and address proof"
+  ],
+  "official_url": "https://www.nsiindia.gov.in/"
+ },
+ {
+  "id": "standup-india",
+  "name": "Stand-Up India",
+  "ministry": "Department of Financial Services",
+  "category": "livelihood",
+  "summary": "Bank loans for a first new enterprise by women and SC/ST entrepreneurs. The lending period is extended through March 2030.",
+  "benefits": [
+   "Loan above ₹10 lakh and up to ₹1 crore",
+   "Covers up to 85% of project cost"
+  ],
+  "documents_required": [
+   "Identity and address proof",
+   "Project report",
+   "Caste certificate (if SC/ST)"
+  ],
+  "official_url": "https://www.financialservices.gov.in/stand-india-scheme-supi"
+ },
+ {
+  "id": "mudra",
+  "name": "Pradhan Mantri Mudra Yojana",
+  "ministry": "Department of Financial Services",
+  "category": "livelihood",
+  "summary": "Collateral-free loans for micro and small non-farm businesses.",
+  "benefits": [
+   "Loans up to ₹20 lakh (top tier has extra conditions)",
+   "No collateral"
+  ],
+  "documents_required": [
+   "Identity and address proof",
+   "Business proof or plan",
+   "Bank statements"
+  ],
+  "official_url": "https://www.financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy"
+ },
+ {
+  "id": "pmuy",
+  "name": "Pradhan Mantri Ujjwala Yojana",
+  "ministry": "Ministry of Petroleum and Natural Gas",
+  "category": "health",
+  "summary": "Deposit-free LPG connection for adult women of poor households with no LPG connection.",
+  "benefits": [
+   "Deposit-free LPG connection",
+   "First refill and stove under Ujjwala 2.0"
+  ],
+  "documents_required": [
+   "Aadhaar card",
+   "Ration card or poverty declaration",
+   "Bank account"
+  ],
+  "official_url": "https://www.mopng.gov.in/offerings/schemes-and-services/pmuy"
+ },
+ {
+  "id": "nsp",
+  "name": "National Scholarship Portal",
+  "ministry": "Ministry of Electronics and IT",
+  "category": "education",
+  "summary": "One portal for many central and state scholarships.",
+  "benefits": [
+   "Pre- and post-matric scholarships",
+   "Merit-cum-means scholarships"
+  ],
+  "documents_required": [
+   "Previous mark sheet",
+   "Income certificate",
+   "Student bank account"
+  ],
+  "official_url": "https://scholarships.gov.in/"
+ },
+ {
+  "id": "pmay-g",
+  "name": "Pradhan Mantri Awas Yojana - Gramin",
+  "ministry": "Ministry of Rural Development",
+  "category": "housing",
+  "summary": "Help to build a pucca house for eligible rural households.",
+  "benefits": [
+   "₹1.2 lakh in plain areas, ₹1.3 lakh in hilly areas",
+   "House in the woman's name or jointly"
+  ],
+  "documents_required": [
+   "Aadhaar card",
+   "MGNREGA job card",
+   "Bank account"
+  ],
+  "official_url": "https://pmayg.nic.in/"
+ },
+ {
+  "id": "widow-pension",
+  "name": "Indira Gandhi National Widow Pension Scheme",
+  "ministry": "Ministry of Rural Development",
+  "category": "financial",
+  "summary": "Monthly pension for widows from below-poverty-line households.",
+  "benefits": [
+   "Central pension each month; many states add to it"
+  ],
+  "documents_required": [
+   "Husband's death certificate",
+   "Age proof",
+   "BPL card",
+   "Bank account"
+  ],
+  "official_url": "https://nsap.nic.in/"
+ },
+ {
+  "id": "legal-aid",
+  "name": "Free Legal Aid (NALSA)",
+  "ministry": "National Legal Services Authority",
+  "category": "safety",
+  "summary": "Free lawyer and legal services through Legal Services Authorities.",
+  "benefits": [
+   "Free legal advice and representation",
+   "Call 15100"
+  ],
+  "documents_required": [
+   "Identity proof",
+   "Papers about your case"
+  ],
+  "official_url": "https://nalsa.gov.in/"
+ },
+ {
+  "id": "one-stop-centre",
+  "name": "One Stop Centre (Sakhi)",
+  "ministry": "Ministry of Women and Child Development",
+  "category": "safety",
+  "summary": "Help in one place for women facing violence.",
+  "benefits": [
+   "Police, medical and legal help",
+   "Counselling",
+   "Temporary shelter up to 5 days"
+  ],
+  "documents_required": [
+   "No documents needed to seek help"
+  ],
+  "official_url": "https://www.wcd.gov.in/one-stop-centre-scheme"
+ }
+]

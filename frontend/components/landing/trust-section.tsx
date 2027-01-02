@@ -21,7 +21,7 @@ const principles = [
   {
     icon: Lock,
     title: 'Private by design',
-    body: 'Your documents and questions stay in your account. Emergency help never requires signing in.',
+    body: 'Chats and documents are saved to your account. AI answers use an outside AI service, so leave out names and ID numbers.',
   },
 ]
 
@@ -76,7 +76,7 @@ export function TrustSection() {
           <div className="flex max-w-xl flex-col gap-2">
             <h2 className="font-serif text-3xl font-semibold text-balance">Keep your schemes, chats and documents safe</h2>
             <p className="leading-relaxed text-primary-foreground/85">
-              Create a free account to save eligible schemes, revisit answers and add trusted emergency contacts.
+              Create a free account to ask legal questions, understand documents and add trusted emergency contacts.
             </p>
           </div>
           <Link
