@@ -9,18 +9,11 @@ import { languages } from '@/lib/i18n/dictionaries'
 import { useI18n } from '@/lib/i18n/i18n-provider'
 import { legalAssistantService } from '@/lib/services'
 import { cn } from '@/lib/utils'
-
-const suggestions = [
-  'My husband hits me. What legal protection do I have?',
-  'My in-laws are demanding dowry. Is this illegal?',
-  'How do I complain about sexual harassment at work?',
-  'Can I claim maintenance after separation?',
-  'The police refused to file my FIR. What can I do?',
-]
+import { chatStrings } from './chat-strings'
 
 const MAX_LENGTH = 2000
 
-function MessageBubble({ message }: { message: ChatMessage }) {
+function MessageBubble({ message, sourcesLabel }: { message: ChatMessage; sourcesLabel: string }) {
   const isUser = message.role === 'user'
   return (
     <li className={cn('flex gap-3', isUser && 'flex-row-reverse')}>
@@ -43,7 +36,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
           <div className="flex flex-col gap-2 rounded-xl border bg-card p-3">
             <p className="flex items-center gap-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
               <BookOpen className="size-3.5" aria-hidden="true" />
-              Legal sources
+              {sourcesLabel}
             </p>
             <ul className="flex flex-col gap-1.5">
               {message.citations.map((c) => (
@@ -75,13 +68,15 @@ function MessageBubble({ message }: { message: ChatMessage }) {
 
 export function LegalChat() {
   const { language } = useI18n()
+  const s = chatStrings[language]
+  const suggestions = [s.s1, s.s2, s.s3, s.s4, s.s5]
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [conversationId, setConversationId] = useState<string>()
   const [input, setInput] = useState('')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string>()
   const endRef = useRef<HTMLDivElement>(null)
-  const languageName = languages.find((l) => l.code === language)?.name ?? 'English'
+  const languageName = languages.find((l) => l.code === language)?.nativeName ?? 'English'
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
@@ -130,12 +125,12 @@ export function LegalChat() {
     <div className="flex min-h-[70dvh] flex-col overflow-hidden rounded-2xl border bg-card">
       <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
         <p className="text-sm text-muted-foreground">
-          Answering in <span className="font-medium text-foreground">{languageName}</span>
+          {s.answeringIn} <span className="font-medium text-foreground">{languageName}</span>
         </p>
         {messages.length > 0 && (
           <Button variant="ghost" size="sm" onClick={newConversation}>
             <RotateCcw aria-hidden="true" />
-            New conversation
+            {s.newConversation}
           </Button>
         )}
       </div>
@@ -147,20 +142,20 @@ export function LegalChat() {
               <Scale className="size-7" aria-hidden="true" />
             </span>
             <div className="flex flex-col gap-2">
-              <h2 className="font-serif text-2xl font-semibold text-balance">What would you like to understand?</h2>
+              <h2 className="font-serif text-2xl font-semibold text-balance">{s.heading}</h2>
               <p className="leading-relaxed text-muted-foreground">
-                Describe your situation in your own words. I will explain the relevant law and your options.
+                {s.intro}
               </p>
             </div>
             <ul className="flex flex-wrap justify-center gap-2">
-              {suggestions.map((s) => (
-                <li key={s}>
+              {suggestions.map((q) => (
+                <li key={q}>
                   <button
                     type="button"
-                    onClick={() => send(s)}
+                    onClick={() => send(q)}
                     className="rounded-full border bg-background px-4 py-2 text-left text-sm transition-colors hover:border-primary hover:bg-secondary"
                   >
-                    {s}
+                    {q}
                   </button>
                 </li>
               ))}
@@ -169,7 +164,7 @@ export function LegalChat() {
         ) : (
           <ol className="flex flex-col gap-6">
             {messages.map((m) => (
-              <MessageBubble key={m.id} message={m} />
+              <MessageBubble key={m.id} message={m} sourcesLabel={s.sources} />
             ))}
             {pending && (
               <li className="flex gap-3" role="status">
@@ -216,7 +211,7 @@ export function LegalChat() {
             onKeyDown={onKeyDown}
             maxLength={MAX_LENGTH}
             rows={1}
-            placeholder="Type your question…"
+            placeholder={s.placeholder}
             className="max-h-40 min-h-10 flex-1 resize-none bg-transparent px-2 py-2 text-base leading-relaxed outline-none placeholder:text-muted-foreground md:text-sm"
           />
           <Button type="submit" size="icon-lg" disabled={pending || !input.trim()} aria-label="Send question">
@@ -224,7 +219,7 @@ export function LegalChat() {
           </Button>
         </form>
         <p className="mt-2 text-center text-xs text-muted-foreground">
-          Legal information, not legal advice. For your case, contact free legal aid at{' '}
+          {s.disclaimer}{' '}
           <a href="tel:15100" className="font-medium text-primary hover:underline">
             15100
           </a>
