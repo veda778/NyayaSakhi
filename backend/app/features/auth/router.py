@@ -6,10 +6,12 @@ from sqlalchemy.orm import Session
 from app.core.auth import get_current_user
 from app.core.database import get_db
 from app.core.security import COOKIE_NAME, hash_password, set_session_cookie, verify_password
+from app.features.auth.google import router as google_router
 from app.features.auth.models import User
 from app.features.auth.schemas import AuthResponse, LoginRequest, RegisterRequest, UserOut
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+router.include_router(google_router)
 
 
 @router.post("/register", response_model=AuthResponse, status_code=201)
