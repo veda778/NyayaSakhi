@@ -79,27 +79,15 @@ export const legalAssistantService = {
 let mockContacts: TrustedContact[] = []
 let mockDocuments: UserDocument[] = []
 
+// Always uses the real backend: fake contacts or a fake alert would be unsafe
 export const emergencyService = {
-  getHelplines: (): Promise<Helpline[]> =>
-    useMock() ? mockDelay(mockHelplines, 300) : api.get(endpoints.emergency.helplines),
-  /** The backend records the alert and notifies the signed-in user's trusted contacts. */
-  sendSos: (body: SosRequest): Promise<SosResponse> =>
-    useMock()
-      ? mockDelay({ alert_id: `sos-${Date.now()}`, notified_contacts: mockContacts.length }, 900)
-      : api.post(endpoints.emergency.sos, body),
-  listContacts: (): Promise<TrustedContact[]> =>
-    useMock() ? mockDelay([...mockContacts], 300) : api.get(endpoints.emergency.contacts),
-  addContact: async (body: CreateTrustedContactRequest): Promise<TrustedContact> => {
-    if (!useMock()) return api.post(endpoints.emergency.contacts, body)
-    const contact = { id: `c-${Date.now()}`, ...body }
-    mockContacts = [...mockContacts, contact]
-    return mockDelay(contact, 400)
-  },
-  removeContact: async (id: string): Promise<void> => {
-    if (!useMock()) return api.delete(endpoints.emergency.contact(id))
-    mockContacts = mockContacts.filter((c) => c.id !== id)
-    return mockDelay(undefined, 300)
-  },
+  getHelplines: (): Promise<Helpline[]> => api.get(endpoints.emergency.helplines),
+  /** Records the alert. The message itself is sent from the user's phone. */
+  sendSos: (body: SosRequest): Promise<SosResponse> => api.post(endpoints.emergency.sos, body),
+  listContacts: (): Promise<TrustedContact[]> => api.get(endpoints.emergency.contacts),
+  addContact: (body: CreateTrustedContactRequest): Promise<TrustedContact> =>
+    api.post(endpoints.emergency.contacts, body),
+  removeContact: (id: string): Promise<void> => api.delete(endpoints.emergency.contact(id)),
 }
 
 export const documentService = {
